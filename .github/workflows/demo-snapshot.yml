@@ -1,0 +1,33 @@
+name: demo api snapshot
+# Runs the stack, records the live demo's API answers (scripts/capture_demo_api.py) and pushes them to the
+# `ci/demo-snapshot` branch. The portfolio site's browser demo is built from that file. Never writes to main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/demo-snapshot-run]
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up --build -d
+      - name: wait for the demo
+        run: |
+          for i in $(seq 1 120); do
+            curl -fs http://localhost:3000/api/v1/demo/status | python3 -c "import json,sys; sys.exit(0 if json.load(sys.stdin).get('ready') else 1)" && break
+            sleep 5
+          done
+          sleep 20
+      - run: python3 scripts/capture_demo_api.py http://localhost:3000 snapshot
+      - name: push to ci/demo-snapshot
+        run: |
+          git config user.name "featureledger-ci"
+          git config user.email "ci@featureledger.invalid"
+          git checkout --orphan ci/demo-snapshot
+          git rm -rq --cached .
+          git add -f snapshot/api.json
+          git commit -m "Live demo API snapshot ($(date -u +%F))"
+          git push -f origin ci/demo-snapshot

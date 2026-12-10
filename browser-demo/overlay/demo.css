@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-surface: #fcfcfb;
+  --color-ink: #0b0b0b;
+  --color-ink-2: #52514e;
+  --color-ink-3: #8a8984;
+  --color-rule: #e7e6e2;
+  --color-cow: #2a78d6;
+  --color-zombie: #eb6834;
+  --color-anchor: #1baf7a;
+  --color-other: #b4b3ad;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  *, ::after, ::before { border-color: var(--color-rule); }
+  body { @apply bg-[#f6f5f2] text-ink antialiased; font-feature-settings: "tnum" 1, "cv11" 1; }
+  th { @apply text-left text-[11px] font-medium uppercase tracking-wider text-ink-3; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+@utility card { @apply rounded-xl border border-rule bg-surface; }
+@utility btn { @apply inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-3 py-1.5 text-sm font-medium text-ink hover:bg-[#f1f0ec] disabled:cursor-not-allowed disabled:opacity-40; }
+@utility btn-primary { @apply inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40 border-ink bg-ink text-white hover:bg-[#2b2b2a]; }
+@utility label { @apply text-[11px] font-medium uppercase tracking-wider text-ink-3; }
+@utility num { font-variant-numeric: tabular-nums; }
+
+/* static demo: no sign-out and no server-rendered HTML export */
+[data-testid="whoami"] button, a[href^="/api/"] { display: none !important; }

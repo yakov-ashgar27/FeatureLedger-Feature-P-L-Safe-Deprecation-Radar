@@ -1,5 +1,7 @@
 # FeatureLedger: Feature P&L & Safe Deprecation Radar
 
+**▶ Try it now in your browser:** https://yakov-ashgar27.github.io/demo/featureledger/ (the real dashboard on a recorded snapshot of the live demo; nothing to install, see [`browser-demo/`](browser-demo/)).
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/yakov-ashgar27/FeatureLedger-Feature-P-L-Safe-Deprecation-Radar?quickstart=1)
 [![ci](https://github.com/yakov-ashgar27/FeatureLedger-Feature-P-L-Safe-Deprecation-Radar/actions/workflows/ci.yml/badge.svg)](https://github.com/yakov-ashgar27/FeatureLedger-Feature-P-L-Safe-Deprecation-Radar/actions/workflows/ci.yml)
 

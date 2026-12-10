@@ -1,0 +1,3 @@
+{ "entry": "demo/main.tsx", "scan": ["app", "components", "lib", "demo"],
+  "alias": { "next/link": "demo/next-link.tsx", "next/navigation": "demo/next-navigation.ts" },
+  "paths": { "@/lib/api": "demo/api.ts", "@/lib/server": "demo/server.ts", "@/components/DemoBanner": "demo/DemoBanner.tsx", "@": "." } }
